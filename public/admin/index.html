@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>活動相簿管理｜山西佈教所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#f9f7f2;--paper:#fff;--sand:#efece6;--wood:#8c6239;--wood2:#a87c51;--ink:#2c2a29;--muted:#5e5a56;--sage:#6b7f6e;--red:#a33b32}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans TC',sans-serif}button,input,textarea{font:inherit}header{background:#fff;border-bottom:1px solid var(--sand);padding:18px clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:16px}header h1{font:700 22px 'Noto Serif TC',serif;margin:0}header a{color:var(--wood);text-decoration:none;font-weight:700}.wrap{max-width:1100px;margin:36px auto;padding:0 20px}.panel{background:#fff;border:1px solid var(--sand);border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 8px 26px #2c2a2909}.intro{margin-bottom:24px}.intro h2{font:700 28px 'Noto Serif TC',serif;margin:0 0 6px}.muted{color:var(--muted)}.hidden{display:none!important}.login{max-width:460px;margin:8vh auto}.field{display:grid;gap:7px;margin:15px 0}.field label{font-weight:700}.field input,.field textarea{width:100%;border:1px solid #d9d2c8;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink)}.field input:focus,.field textarea:focus{outline:3px solid #8c623933;border-color:var(--wood)}.field textarea{min-height:90px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--wood);color:#fff}.btn:hover{background:var(--wood2)}.btn.secondary{background:var(--sand);color:var(--ink)}.btn.danger{background:#a33b32}.btn:disabled{opacity:.55;cursor:wait}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}.card{overflow:hidden;border:1px solid var(--sand);border-radius:14px;background:#fff}.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--sand)}.card-body{padding:14px}.card h3{margin:4px 0;font-size:17px}.card p{margin:4px 0;color:var(--muted);font-size:14px;white-space:pre-wrap}.card-actions{display:flex;gap:8px;margin-top:12px}.card-actions .btn{padding:7px 12px;font-size:14px}.notice{padding:12px 14px;border-radius:10px;background:#f3eee6;color:var(--ink);margin:12px 0}.notice.error{background:#fff0ed;color:#8e3027}.notice.success{background:#edf4ec;color:#385a3c}.upload-hint{font-size:13px;color:var(--muted)}.section-title{font:700 22px 'Noto Serif TC',serif;margin:0}.top-actions{display:flex;gap:14px;align-items:center}@media(max-width:640px){header{align-items:flex-start}header h1{font-size:18px}.toolbar{align-items:flex-start;flex-direction:column}.login{margin:5vh auto}}
+  </style>
+</head>
+<body>
+  <header><h1>山西佈教所｜活動相簿管理</h1><div class="top-actions"><a href="/">返回網站</a><button id="logout" class="btn secondary hidden" type="button">登出</button></div></header>
+  <main class="wrap">
+    <section id="login-panel" class="panel login">
+      <div class="intro"><h2>管理者登入</h2><p class="muted">登入後可維護「活動回顧專區・道場法喜」照片。</p></div>
+      <form id="login-form"><div class="field"><label for="password">管理者密碼</label><input id="password" type="password" autocomplete="current-password" required /></div><div id="login-message" class="notice hidden" role="status"></div><button class="btn" type="submit">登入管理後台</button></form>
+    </section>
+    <section id="manager" class="hidden">
+      <div class="intro"><h2 class="section-title">活動回顧專區・道場法喜</h2><p class="muted">上傳照片會先在本機瀏覽器壓縮，再儲存至 Cloudflare D1。</p></div>
+      <div class="panel">
+        <h3 id="form-title" class="section-title">新增活動照片</h3>
+        <form id="photo-form">
+          <div class="field"><label for="title">活動標題</label><input id="title" maxlength="120" required placeholder="例如：擇法班讀書會" /></div>
+          <div class="field"><label for="date">活動日期</label><input id="date" type="date" required /></div>
+          <div class="field"><label for="caption">活動說明（選填）</label><textarea id="caption" maxlength="500" placeholder="簡短記錄活動內容，最多 500 字"></textarea></div>
+          <div class="field"><label for="image">活動照片 <span id="image-required">（必填）</span></label><input id="image" type="file" accept="image/jpeg,image/png,image/webp" /><span class="upload-hint">支援 JPG、PNG、WebP；照片會自動縮小並轉成 JPEG（建議原始檔小於 15 MB）。</span></div>
+          <div id="form-message" class="notice hidden" role="status"></div>
+          <div class="actions"><button id="save-button" class="btn" type="submit">新增照片</button><button id="cancel-edit" class="btn secondary hidden" type="button">取消編輯</button></div>
+        </form>
+      </div>
+      <div class="toolbar"><h3 class="section-title">已發布照片</h3><span id="count" class="muted"></span></div>
+      <div id="admin-gallery" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="/admin.js" defer></script>
+</body>
+</html>

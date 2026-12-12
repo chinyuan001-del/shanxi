@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- SEO 關鍵字與描述優化 -->
+  <title>山西佈教所｜弘揚人生道理・修身養性・清淨道場</title>
+  <meta name="description" content="山西佈教所致力於弘揚人生道理與修身養性之道。提供啟蒙班課程、山西擇法班讀書會、香積、關懷與春遊活動資訊，以及數位法寶與線上報名服務。" />
+  <meta name="keywords" content="山西佈教所, 人生道理, 修身養性, 啟蒙班, 山西擇法班, 讀書會, 數位法寶, 佛堂活動" />
+  <meta name="author" content="山西佈教所資訊組" />
+
+  <!-- 引入 Google Fonts: Noto Serif TC (人文標題) & Noto Sans TC (高易讀性內文) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            zen: {
+              bg: '#F9F7F2',       // 宣紙米白底色
+              card: '#FFFFFF',     // 純白卡片
+              sand: '#EFECE6',     // 暖沙色區塊
+              wood: '#8C6239',     // 原木深褐 (主色)
+              woodLight: '#A87C51',// 淺原木 (Hover)
+              ink: '#2C2A29',      // 濃墨深灰 (主文字)
+              muted: '#5E5A56',    // 淡墨暖灰 (次文字)
+              sage: '#6B7F6E',     // 青瓷竹綠 (點綴色)
+              gold: '#C59B27'      // 沉穩佛金 (強調色)
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 長輩友善基礎字級設定與高對比度 */
+    body {
+      background-color: #F9F7F2;
+      color: #2C2A29;
+      font-size: 17px; /* 略大於標準 16px，提升中高齡閱讀舒適度 */
+      line-height: 1.75;
+    }
+    /* 隱藏捲軸但保留滑動功能 (用於分類標籤列) */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-zen-wood selection:text-white">
+
+  <!-- =====================================================================
+       官方網站主體 (HTML + Tailwind CSS + 互動功能)
+       ===================================================================== -->
+  <div id="view-prototype" class="block">
+
+    <!-- 1. 頂部導覽列 (單純一層結構、大字級、高對比、手機漢堡選單) -->
+    <header class="bg-zen-card/95 backdrop-blur-md border-b border-zen-sand sticky top-0 z-40 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- 品牌 Logo 與名稱 -->
+          <a href="#" class="flex items-center gap-3 group">
+            <!-- 雪心文教基金會標誌 (自動解析 https://imagebam.com/view/ME1EJCR2 並附高精細法輪鐘徽備援) -->
+            <div class="w-12 h-12 rounded-xl bg-white border border-red-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition shrink-0 overflow-hidden p-1">
+              <img
+                id="brand-logo-img"
+                src="https://imagebam.com/view/ME1EJCR2"
+                data-view-url="https://imagebam.com/view/ME1EJCR2"
+                alt="雪心文教基金會標誌"
+                class="w-full h-full object-contain"
+                onerror="handleImageBamFallback(this, 'logo')"
+              />
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-serif text-2xl font-bold text-zen-ink tracking-wider leading-none">山西佈教所</span>
+                <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200 font-serif font-bold">雪心文教基金會</span>
+              </div>
+              <span class="text-xs text-zen-muted tracking-widest mt-1 block">外儒內佛・修身養性・淨土共修</span>
+            </div>
+          </a>
+
+          <!-- 桌面版主導覽列 -->
+          <nav class="hidden lg:flex items-center gap-6 text-base font-medium text-zen-ink">
+            <a href="#about" class="hover:text-zen-wood transition">關於我們</a>
+            <a href="#calendar" class="hover:text-zen-wood transition">公告與行事曆</a>
+            <a href="#enlightenment" class="hover:text-zen-wood transition">啟蒙班</a>
+            <a href="#activities" class="hover:text-zen-wood transition">山西擇法班</a>
+            <a href="#dharma" class="hover:text-zen-wood transition">數位法寶</a>
+          </nav>
+
+          <!-- 手機版漢堡選單按鈕 -->
+          <button id="mobile-menu-btn" type="button" aria-label="開啟主選單" class="lg:hidden p-2.5 rounded-xl bg-zen-sand/70 hover:bg-zen-sand text-zen-ink transition cursor-pointer">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 手機版展開抽屜選單 (大按鈕設計，方便長輩點擊) -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-zen-card border-t border-zen-sand px-4 pt-3 pb-6 space-y-2 shadow-lg">
+        <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-3.5 rounded-xl text-lg font-medium hover:bg-zen-sand">關於我們（宗旨與沿革）</a>
+        <a href="#calendar" onclick="closeMobileMenu()" class="block px-4 py-3.5 rounded-xl text-lg font-medium hover:bg-zen-sand">最新公告與行事曆</a>
+        <a href="#enlightenment" onclick="closeMobileMenu()" class="block px-4 py-3.5 rounded-xl text-lg font-medium hover:bg-zen-sand">山西佈教所啟蒙班</a>
+        <a href="#activities" onclick="closeMobileMenu()" class="block px-4 py-3.5 rounded-xl text-lg font-medium hover:bg-zen-sand">山西擇法班（讀書會/香積/關懷/春遊）</a>
+        <a href="#dharma" onclick="closeMobileMenu()" class="block px-4 py-3.5 rounded-xl text-lg font-medium hover:bg-zen-sand">數位法寶（線上講座）</a>
+      </div>
+    </header>
+
+    <!-- 2. 主視覺區 Hero Section (莊嚴清淨、傳達人生道理與修身養性) -->
+    <section class="relative bg-zen-sand overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- 左側文字訴求 -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-zen-wood/20 text-zen-wood text-sm font-medium">
+              <span>清淨道場・人文共學</span>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-zen-ink leading-tight">
+              體悟<span class="text-zen-wood">人生道理</span>，<br class="hidden sm:inline" />
+              於日常中實踐<span class="text-zen-sage">修身養性</span>
+            </h1>
+            <p class="text-zen-muted text-lg sm:text-xl leading-relaxed max-w-2xl">
+              歡迎來到「山西佈教所」。我們秉持慈悲濟世、聖賢教化之精神，透過啟蒙班經典研讀與擇法班生活實踐，陪伴每一位有緣人安頓身心、圓滿家庭與人生。
+            </p>
+            <div class="flex flex-wrap gap-4 pt-2">
+              <a href="#calendar" class="px-7 py-4 rounded-xl bg-zen-wood hover:bg-zen-woodLight text-white font-bold text-lg shadow-md transition flex items-center gap-2">
+                <span>查看本月行事曆</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+              <a href="#enlightenment" class="px-7 py-4 rounded-xl bg-white hover:bg-zen-bg text-zen-ink border border-zen-wood/30 font-bold text-lg transition">
+                認識啟蒙班課程
+              </a>
+            </div>
+          </div>
+
+          <!-- 右側山西佈教所實體建築外觀圖卡 -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-zen-wood/10">
+              <div class="block w-full h-[320px] sm:h-[380px] bg-stone-200 relative overflow-hidden">
+                <img
+                  id="hero-building-img"
+                  src="/images/building.webp"
+                  alt="山西佈教所實體建築外觀（台中市北屯區山西路三段88號）"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="bg-white/95 backdrop-blur p-5 border-t border-zen-sand">
+                <p class="font-serif text-zen-wood font-bold text-lg">「道在日常，修在心性。」</p>
+                <div class="text-sm text-zen-ink font-medium mt-1.5 space-y-1">
+                  <p>• 每週四晚上 7:30 ~ 9:00 講經及念佛</p>
+                  <p>• 每個月第一週、第三週 週五晚上 7:30 ~ 9:00 啟蒙班上課</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 佈教所簡介與立所宗旨 (重新編排：創所緣起與護法感應、運作現況與雪廬老人教導、啟蒙班育才理念) -->
+    <section id="about" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-zen-wood font-bold tracking-widest text-sm uppercase">ABOUT US</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-zen-ink mt-2">佈教所簡介與立所宗旨</h2>
+        <p class="text-zen-muted mt-4">承繼雪廬老人「外儒內佛」教育精神，以淨土念佛為歸宿，接引十方有緣人共修。</p>
+      </div>
+
+      <!-- 核心法語引言橫幅 -->
+      <div class="bg-zen-wood text-white rounded-2xl p-6 sm:p-8 mb-12 shadow-md text-center">
+        <p class="font-serif text-xl sm:text-2xl font-bold tracking-wide leading-relaxed">
+          「念佛不改心，等於說空話；心口若相應，立見佛菩薩。」
+        </p>
+        <p class="text-sm sm:text-base text-amber-100 mt-2">—— 雪廬老人 慈示｜鄭老師生前諄諄教導：重視實地修持，從內心下手</p>
+      </div>
+
+      <!-- 三大篇章重新編排卡片 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- 篇章一：成立緣起與殊勝感應 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-zen-sand flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-12 h-12 rounded-xl bg-zen-sand text-zen-wood flex items-center justify-center font-serif text-2xl font-bold shrink-0">緣</div>
+              <div>
+                <span class="text-xs font-bold text-zen-wood tracking-wider">2004.06.06 成立至今</span>
+                <h3 class="font-serif text-xl font-bold text-zen-ink">成立緣起與感應事蹟</h3>
+              </div>
+            </div>
+            <div class="text-zen-muted text-base leading-relaxed space-y-3">
+              <p>
+                山西佈教所於 <strong>2004 年 6 月 6 日</strong>由鄭老師宣佈成立（當年鄭老師即慈示「山西會度很多人」）。所長<strong>張昭敏老師</strong>為台中一中物理名師，指導學生屢獲世界奧林匹亞物理競賽金牌；與連襟<strong>凃老師</strong>道情深厚，興建新居時特別將四樓規劃為清淨佛堂，供擇法班蓮友定期念佛共修、度化鄰里。
+              </p>
+              <div class="bg-zen-bg p-4 rounded-xl border-l-4 border-zen-wood text-sm text-zen-ink space-y-2">
+                <p><strong>• 護法同念感應：</strong>成立初期共修時，蓮友常聞頂樓之上傳來莊嚴宏亮的念佛聲，實為護法龍天隨喜共修。</p>
+                <p><strong>• 有佛法就有辦法：</strong>草創時佛堂炎熱，裝設大型冷氣需三十餘萬元，正為經費發愁之際，恰巧有人請張所長介紹土地，所得佣金紅包正好三十餘萬元圓滿冷氣裝設，印證鄭老師「有佛法就有辦法」之語。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 篇章二：道場運作現況與修持核心 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-zen-sand flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-12 h-12 rounded-xl bg-zen-sand text-zen-sage flex items-center justify-center font-serif text-2xl font-bold shrink-0">修</div>
+              <div>
+                <span class="text-xs font-bold text-zen-sage tracking-wider">解行並重・淨土正見</span>
+                <h3 class="font-serif text-xl font-bold text-zen-ink">道場運作現況與宗旨</h3>
+              </div>
+            </div>
+            <div class="text-zen-muted text-base leading-relaxed space-y-3">
+              <p>
+                山西佈教所目前維持<strong>每星期四晚上講經、念佛共修不間斷</strong>。道場運作謹遵鄭老師生前教導，重視實地修持、從內心下手，不尚空談。
+              </p>
+              <p>
+                課程與弘法特別重視祈請<strong>淨土念佛法門具有正知見的善知識</strong>蒞臨弘法利生。全體老師皆無私發心，蓮友們亦精進向道。道場空間雖不求宏大，卻清淨安詳、極適合專心修行。誠摯歡迎諸位大德有緣蒞臨指導，阿彌陀佛！
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zen-sand text-sm font-medium text-zen-sage">
+            ✓ 每週四 19:30 - 21:00 講經與念佛共修
+          </div>
+        </div>
+
+        <!-- 篇章三：蒙以養正・佛化家庭育才 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-zen-sand flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-12 h-12 rounded-xl bg-zen-sand text-zen-gold flex items-center justify-center font-serif text-2xl font-bold shrink-0">蒙</div>
+              <div>
+                <span class="text-xs font-bold text-zen-wood tracking-wider">外儒內佛・三代同修</span>
+                <h3 class="font-serif text-xl font-bold text-zen-ink">啟蒙班聖賢教育理念</h3>
+              </div>
+            </div>
+            <div class="text-zen-muted text-base leading-relaxed space-y-3">
+              <p>
+                《易經》云：<strong>「蒙以養正，聖功也。」</strong>人格的涵養必須及早下手，在孩童純真初蒙、尚未受世俗染污之時，涵養其正道、正確的價值觀與應對進退之禮。
+              </p>
+              <p>
+                山西佈教所啟蒙班秉持<strong>雪廬老人倡導之「外儒內佛」</strong>，以聖賢教育為根基，教導孩童正確人生觀——守住人格，便是學佛的根本；再輔以因果故事與手作律動，建立<strong>三代同修、佛化家庭</strong>，讓全家人共同蒙受佛法利益。
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zen-sand">
+            <a href="#enlightenment" class="text-sm font-bold text-zen-wood hover:underline">查看啟蒙班招生簡章與課表 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 最新公告、互動式行事曆與活動回顧 (已移除「法會祭典」分類) -->
+    <section id="calendar" class="py-16 md:py-24 bg-zen-sand/60 border-y border-zen-sand">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="text-zen-wood font-bold tracking-widest text-sm">NEWS & CALENDAR</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-zen-ink mt-2">最新公告與道場行事曆</h2>
+          </div>
+          <!-- 分類篩選按鈕 (已依需求移除法會祭典) -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterEvents('all', this)" class="event-filter-btn active px-4 py-2 rounded-xl bg-zen-wood text-white font-medium text-sm cursor-pointer">全部活動</button>
+            <button onclick="filterEvents('lecture', this)" class="event-filter-btn px-4 py-2 rounded-xl bg-white text-zen-ink hover:bg-zen-wood/10 font-medium text-sm cursor-pointer">週四講經念佛</button>
+            <button onclick="filterEvents('class', this)" class="event-filter-btn px-4 py-2 rounded-xl bg-white text-zen-ink hover:bg-zen-wood/10 font-medium text-sm cursor-pointer">啟蒙班</button>
+            <button onclick="filterEvents('zefa', this)" class="event-filter-btn px-4 py-2 rounded-xl bg-white text-zen-ink hover:bg-zen-wood/10 font-medium text-sm cursor-pointer">擇法班</button>
+          </div>
+        </div>
+
+        <!-- 互動行事曆清單 -->
+        <div id="event-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+          <!-- 卡片 1：週四講經及念佛 -->
+          <div data-category="lecture" class="event-card bg-white rounded-2xl p-6 shadow-sm border border-zen-sand flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-lg bg-zen-gold/20 text-zen-wood text-sm font-bold">週四講經及念佛</span>
+                <span class="text-sm font-medium text-zen-muted">每週四 19:30 - 21:00</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-zen-ink mb-2">淨土經典研讀與念佛共修</h3>
+              <p class="text-zen-muted text-base mb-4">恭請淨土正知見善知識講經，並帶領大眾誠敬念佛，歡迎十方大德隨喜參加。</p>
+            </div>
+            <a href="#about" class="block text-center w-full py-3 rounded-xl bg-zen-bg hover:bg-zen-wood hover:text-white text-zen-wood font-bold transition">
+              了解共修詳情 →
+            </a>
+          </div>
+
+          <!-- 卡片 2：啟蒙班招生與上課 -->
+          <div data-category="class" class="event-card bg-white rounded-2xl p-6 shadow-sm border border-zen-sand flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-lg bg-zen-wood/15 text-zen-wood text-sm font-bold">山西佈教所啟蒙班</span>
+                <span class="text-sm font-medium text-zen-muted">第一、三週 週五 19:30</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-zen-ink mb-2">啟蒙班熱烈招生中（費用全免）</h3>
+              <p class="text-zen-muted text-base mb-4">招收學齡前兒童（家長陪同）及國小一～六年級學童，學習《弟子規》與因果故事。</p>
+            </div>
+            <a href="https://forms.gle/wfZS23J1W5fgpUAXA" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-3 rounded-xl bg-zen-bg hover:bg-zen-wood hover:text-white text-zen-wood font-bold transition">
+              前往啟蒙班線上報名 ↗
+            </a>
+          </div>
+
+          <!-- 卡片 3：山西擇法班讀書會 -->
+          <div data-category="zefa" class="event-card bg-white rounded-2xl p-6 shadow-sm border border-zen-sand flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-lg bg-zen-sage/15 text-zen-sage text-sm font-bold">山西擇法班讀書會</span>
+                <span class="text-sm font-medium text-zen-muted">佛法研習・經典導讀</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-zen-ink mb-2">《佛學概要十四講表》系統研讀</h3>
+              <p class="text-zen-muted text-base mb-4">禮請劉治平居士導讀李炳南老居士經典教材，將繁複義理化繁為簡，建構完整佛學架構。</p>
+            </div>
+            <a href="#activities" class="block text-center w-full py-3 rounded-xl bg-zen-bg hover:bg-zen-sage hover:text-white text-zen-sage font-bold transition">
+              查看讀書會介紹 →
+            </a>
+          </div>
+        </div>
+
+        <!-- 活動回顧專區 (相簿與法喜紀錄) -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-zen-sand shadow-sm">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-zen-ink">活動回顧專區・道場法喜</h3>
+              <p class="text-zen-muted text-sm mt-1">記錄每一次共學、奉獻與歡笑的珍貴時刻</p>
+            </div>
+            <a href="/admin" class="text-sm text-zen-wood hover:underline shrink-0">管理者登入</a>
+          </div>
+          <div id="activity-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" aria-live="polite">
+            <p class="col-span-full text-center text-zen-muted py-8">正在載入活動照片…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 山西佈教所啟蒙班 (完整招生資訊、師資陣容與 3-5 月課程表) -->
+    <section id="enlightenment" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-zen-wood font-bold tracking-widest text-sm">ENLIGHTENMENT CLASS</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-zen-ink mt-2">山西佈教所啟蒙班</h2>
+        <p class="font-serif text-lg text-zen-wood font-bold mt-3">《易經》：「蒙以養正，聖功也。」</p>
+        <p class="text-zen-muted mt-3 text-base sm:text-lg leading-relaxed">
+          人格的涵養，要及早下手，在童稚初蒙尚未受污染時，涵養其正道、正確的價值觀與言行舉止。<br class="hidden md:inline" />
+          山西佈教所啟蒙班的課程內容，秉持 <strong>雪廬老人倡導「外儒內佛」</strong>，以聖賢教育為基礎，教導孩童正確的人生觀，守住人格，便是學佛的根本。再導以因果故事，進一步建立三代同修、佛化家庭，能夠讓全家人共同得到佛法的利益。
+        </p>
+      </div>
+
+      <!-- 招生簡章與師資陣容資訊卡 -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-zen-sand mb-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-base">
+          <div class="p-4 rounded-xl bg-zen-bg space-y-1">
+            <span class="text-xs font-bold text-zen-wood">◎ 辦理地點</span>
+            <p class="font-bold text-zen-ink">山西佈教所</p>
+            <p class="text-sm text-zen-muted">台中市北屯區山西路三段 88 號</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zen-bg space-y-1">
+            <span class="text-xs font-bold text-zen-wood">◎ 上課時間</span>
+            <p class="font-bold text-zen-ink">每個月第一週、第三週 週五</p>
+            <p class="text-sm text-zen-muted">晚上 7：30 － 9：00</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zen-bg space-y-1">
+            <span class="text-xs font-bold text-zen-sage">◎ 招生對象與名額</span>
+            <p class="font-bold text-zen-ink">學齡前兒童（需家長陪同）及國小 1～6 年級</p>
+            <p class="text-sm text-zen-muted">小班制精緻教學：2 ～ 10 人（上課費用全免）</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zen-bg space-y-1">
+            <span class="text-xs font-bold text-zen-wood">◎ 指導老師</span>
+            <p class="font-bold text-zen-ink">張昭敏老師（所長）</p>
+            <p class="text-sm text-zen-muted">凃玉花老師（所長夫人）、凃義雄老師</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zen-bg space-y-1">
+            <span class="text-xs font-bold text-zen-wood">◎ 班導師</span>
+            <p class="font-bold text-zen-ink">凃宜君老師、游惠昭老師</p>
+            <p class="text-sm text-zen-muted">親切陪伴孩童與家長共學成長</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zen-wood/10 border border-zen-wood/30 space-y-1">
+            <span class="text-xs font-bold text-zen-wood">◎ 報名方式（費用全免）</span>
+            <p class="font-bold text-zen-ink">電話：<a href="tel:0911997813" class="text-zen-wood underline">0911-997813</a> 凃宜君老師</p>
+            <p class="text-sm text-zen-muted">或點擊下方按鈕填寫線上報名表單</p>
+          </div>
+        </div>
+
+        <!-- 啟蒙班線上報名 Google 表單按鈕 -->
+        <div class="mt-6 pt-6 border-t border-zen-sand flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-sm sm:text-base text-zen-muted">歡迎家長為孩子報名「山西佈教所啟蒙班」，共同建立三代同修的佛化家庭。</p>
+          <a href="https://forms.gle/wfZS23J1W5fgpUAXA" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-zen-wood hover:bg-zen-woodLight text-white font-bold text-base sm:text-lg shadow-md transition inline-flex items-center justify-center gap-2 shrink-0">
+            <span>啟蒙班線上報名</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 響應式課表 (3月5日 ~ 5月21日完整時間表) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-zen-sand overflow-hidden">
+        <div class="bg-zen-wood text-white px-6 py-4 flex flex-wrap justify-between items-center gap-2">
+          <h3 class="font-serif text-xl font-bold">山西佈教所啟蒙班課程表（3月 － 5月）</h3>
+          <span class="text-sm bg-white/20 px-3 py-1 rounded-lg">每月第一、三週 週五 19:20 入班</span>
+        </div>
+
+        <!-- 桌面版完整課表 -->
+        <div class="hidden lg:block overflow-x-auto">
+          <table class="w-full text-center border-collapse">
+            <thead>
+              <tr class="bg-zen-sand/80 text-zen-ink border-b border-zen-sand">
+                <th class="py-3.5 px-4 font-bold text-left border-r border-zen-sand">時間</th>
+                <th class="py-3.5 px-3 font-bold border-r border-zen-sand">3月5日</th>
+                <th class="py-3.5 px-3 font-bold border-r border-zen-sand">3月19日</th>
+                <th class="py-3.5 px-3 font-bold border-r border-zen-sand">4月2日</th>
+                <th class="py-3.5 px-3 font-bold border-r border-zen-sand">4月16日</th>
+                <th class="py-3.5 px-3 font-bold border-r border-zen-sand">5月7日</th>
+                <th class="py-3.5 px-3 font-bold">5月21日</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zen-sand text-base">
+              <tr class="bg-zen-bg/40">
+                <td class="py-3 px-4 font-bold text-left border-r border-zen-sand whitespace-nowrap">7：20</td>
+                <td colspan="6" class="py-3 px-4 font-medium text-zen-muted">入班</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-left border-r border-zen-sand whitespace-nowrap">7：30 － 7：35</td>
+                <td colspan="6" class="py-3 px-4 font-medium text-zen-wood">念佛定心</td>
+              </tr>
+              <tr class="bg-zen-bg/40">
+                <td class="py-3.5 px-4 font-bold text-left border-r border-zen-sand whitespace-nowrap">第一堂課 7：35 － 8：10</td>
+                <td class="py-3.5 px-3 font-bold text-zen-ink border-r border-zen-sand">弟子規</td>
+                <td class="py-3.5 px-3 font-bold text-zen-ink border-r border-zen-sand">弟子規</td>
+                <td class="py-3.5 px-3 font-bold text-zen-ink border-r border-zen-sand">弟子規</td>
+                <td class="py-3.5 px-3 font-bold text-zen-ink border-r border-zen-sand">弟子規</td>
+                <td class="py-3.5 px-3 font-bold text-zen-ink border-r border-zen-sand">弟子規</td>
+                <td class="py-3.5 px-3 font-bold text-zen-ink">弟子規</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-left border-r border-zen-sand whitespace-nowrap">8：10 － 8：20</td>
+                <td colspan="6" class="py-3 px-4 font-medium text-zen-muted">休息</td>
+              </tr>
+              <tr class="bg-zen-bg/40">
+                <td class="py-3.5 px-4 font-bold text-left border-r border-zen-sand whitespace-nowrap">第二堂課 8：20 － 8：55</td>
+                <td class="py-3.5 px-3 font-bold text-zen-sage border-r border-zen-sand">因果故事</td>
+                <td class="py-3.5 px-3 font-bold text-zen-wood border-r border-zen-sand">專題藝術課程</td>
+                <td class="py-3.5 px-3 font-bold text-zen-sage border-r border-zen-sand">歷史故事</td>
+                <td class="py-3.5 px-3 font-bold text-zen-wood border-r border-zen-sand">專題律動課程</td>
+                <td class="py-3.5 px-3 font-bold text-zen-sage border-r border-zen-sand">因果故事</td>
+                <td class="py-3.5 px-3 font-bold text-zen-wood">專題動手玩紙黏土<br><span class="text-xs font-normal text-zen-muted">（母親節）</span></td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-left border-r border-zen-sand whitespace-nowrap">8：55 － 9：00</td>
+                <td colspan="6" class="py-3 px-4 font-medium text-zen-wood">念佛</td>
+              </tr>
+              <tr class="bg-zen-bg/40">
+                <td class="py-3 px-4 font-bold text-left border-r border-zen-sand whitespace-nowrap">9：00</td>
+                <td colspan="6" class="py-3 px-4 font-medium text-zen-ink">賦歸（發點心）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 手機與平板版卡片清單 (清晰易讀不跑版) -->
+        <div class="lg:hidden p-5 space-y-5">
+          <div class="bg-zen-bg p-4 rounded-xl text-sm space-y-1 border border-zen-sand">
+            <p class="font-bold text-zen-wood">每堂課固定作息流程：</p>
+            <p>7:20 入班 ➔ 7:30-7:35 念佛定心 ➔ <strong>7:35-8:10 第一堂課《弟子規》</strong> ➔ 8:10-8:20 休息 ➔ <strong>8:20-8:55 第二堂課（各週主題）</strong> ➔ 8:55-9:00 念佛 ➔ 9:00 賦歸（發點心）</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl border border-zen-sand bg-white">
+              <span class="text-xs font-bold text-zen-wood">3月5日 (週五)</span>
+              <h4 class="font-bold text-zen-ink mt-1">弟子規 ＋ 因果故事</h4>
+            </div>
+            <div class="p-4 rounded-xl border border-zen-sand bg-white">
+              <span class="text-xs font-bold text-zen-wood">3月19日 (週五)</span>
+              <h4 class="font-bold text-zen-ink mt-1">弟子規 ＋ 專題藝術課程</h4>
+            </div>
+            <div class="p-4 rounded-xl border border-zen-sand bg-white">
+              <span class="text-xs font-bold text-zen-wood">4月2日 (週五)</span>
+              <h4 class="font-bold text-zen-ink mt-1">弟子規 ＋ 歷史故事</h4>
+            </div>
+            <div class="p-4 rounded-xl border border-zen-sand bg-white">
+              <span class="text-xs font-bold text-zen-wood">4月16日 (週五)</span>
+              <h4 class="font-bold text-zen-ink mt-1">弟子規 ＋ 專題律動課程</h4>
+            </div>
+            <div class="p-4 rounded-xl border border-zen-sand bg-white">
+              <span class="text-xs font-bold text-zen-wood">5月7日 (週五)</span>
+              <h4 class="font-bold text-zen-ink mt-1">弟子規 ＋ 因果故事</h4>
+            </div>
+            <div class="p-4 rounded-xl border border-zen-sand bg-white">
+              <span class="text-xs font-bold text-zen-wood">5月21日 (週五)</span>
+              <h4 class="font-bold text-zen-ink mt-1">弟子規 ＋ 專題動手玩紙黏土（母親節）</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 活動專區：山西擇法班系列 (五大主題互動分頁切換) -->
+    <section id="activities" class="py-16 md:py-24 bg-zen-sand/60 border-y border-zen-sand">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="text-zen-sage font-bold tracking-widest text-sm">SHANXI ZEFA CLASS</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-zen-ink mt-2">活動專區：山西擇法班系列</h2>
+          <p class="text-zen-muted mt-3">「擇善固執，法喜充滿」—透過五大生活化主題，將佛法智慧融入日常閱讀、飲食、助人與自然之中，陪伴彼此在生活中安心修行。</p>
+        </div>
+
+        <!-- 五大主題分頁按鈕 (大觸控目標) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-8">
+          <button onclick="switchZefaTab('book')" id="tab-book" class="zefa-tab p-4 rounded-2xl bg-zen-wood text-white font-bold text-base sm:text-lg shadow-sm transition cursor-pointer text-center">
+            📖 擇法班讀書會
+          </button>
+          <button onclick="switchZefaTab('food')" id="tab-food" class="zefa-tab p-4 rounded-2xl bg-white text-zen-ink hover:bg-zen-wood/10 font-bold text-base sm:text-lg shadow-sm transition cursor-pointer text-center">
+            🍲 擇法班香積
+          </button>
+          <button onclick="switchZefaTab('care')" id="tab-care" class="zefa-tab p-4 rounded-2xl bg-white text-zen-ink hover:bg-zen-wood/10 font-bold text-base sm:text-lg shadow-sm transition cursor-pointer text-center">
+            🤝 擇法班關懷
+          </button>
+          <button onclick="switchZefaTab('trip')" id="tab-trip" class="zefa-tab p-4 rounded-2xl bg-white text-zen-ink hover:bg-zen-wood/10 font-bold text-base sm:text-lg shadow-sm transition cursor-pointer text-center">
+            🌿 擇法班春遊
+          </button>
+          <button onclick="switchZefaTab('chanting')" id="tab-chanting" class="zefa-tab col-span-2 sm:col-span-1 p-4 rounded-2xl bg-white text-zen-ink hover:bg-zen-wood/10 font-bold text-base sm:text-lg shadow-sm transition cursor-pointer text-center">
+            🙏 臨終助念
+          </button>
+        </div>
+
+        <!-- 分頁內容展示區 -->
+        <div id="zefa-content" class="bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-zen-sand">
+          <!-- 預設顯示：讀書會 -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div id="zefa-media-wrap" class="lg:col-span-5">
+              <img id="zefa-img" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x550/EFECE6/8C6239?text=山西擇法班讀書會'" alt="山西擇法班讀書會" class="w-full h-64 sm:h-80 object-cover rounded-xl shadow" />
+            </div>
+            <div class="lg:col-span-7 space-y-5">
+              <!-- 淡雅徽章 -->
+              <div id="zefa-badges" class="flex flex-wrap items-center gap-2">
+                <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-wood/15 text-zen-wood text-sm font-bold">佛法研習</span>
+                <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-sage/15 text-zen-sage text-sm font-bold">經典導讀</span>
+              </div>
+              <h3 id="zefa-title" class="font-serif text-2xl sm:text-3xl font-bold text-zen-ink">山西擇法班讀書會</h3>
+
+              <!-- 雙段式導言與課程說明 -->
+              <div id="zefa-desc" class="text-zen-ink/90 text-base sm:text-lg leading-relaxed space-y-4">
+                <p>
+                  佛法浩瀚，貴在正見；學佛修行，首重「擇法」。為幫助大眾建立清晰、有系統的佛學基礎，本讀書會特別禮請<strong>劉治平居士</strong>擔任導讀老師，帶領大家深入研讀李炳南老居士所編著之經典教材——<strong>《佛學概要十四講表》</strong>。
+                </p>
+                <p class="text-zen-muted">
+                  本課程將透過十四張條理分明的表解，將繁複的佛法義理化繁為簡，從學佛的動機、宇宙人生的真相，到修行的次第與方法，為您建構完整的佛學架構。無論您是初入佛門的新學，或是希望溫故知新的同修，皆歡迎隨喜加入，在善知識的引領與同參道友的切磋下，共霑法益，開啟智慧人生。
+                </p>
+              </div>
+
+              <!-- 課程重點資訊卡片清單 (讀書會不顯示額外資訊卡，切換其他分頁時動態呈現) -->
+              <div id="zefa-meta"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 數位法寶：線上講座 -->
+    <section id="dharma" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-zen-wood font-bold tracking-widest text-sm">DIGITAL DHARMA</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-zen-ink mt-2">數位法寶：線上講座</h2>
+        <p class="text-zen-muted mt-3">隨時隨地聆聽法音、重溫弘法課程，讓善法常伴左右。</p>
+      </div>
+
+      <div class="max-w-4xl mx-auto">
+        <!-- 線上講座影片區 (YouTube RWD 嵌入) -->
+        <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-zen-sand flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-serif text-2xl font-bold text-zen-ink flex items-center gap-2">
+                <span class="text-red-600">▶</span> 線上講座與法語分享
+              </h3>
+              <span class="text-xs bg-zen-sand px-2.5 py-1 rounded-md font-medium">支援手機全螢幕</span>
+            </div>
+            <div class="aspect-video rounded-xl overflow-hidden bg-black shadow-inner mb-4">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/videoseries?list=PL0n00uZEB3fBkN8sxlRlfDtkzjJaoef_z"
+                title="山西佈教所線上弘法講座播放清單"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+            <p class="text-zen-muted text-sm mb-4">
+              收錄佈教所週四講經、人生道理專題講座及經典導讀播放清單，點擊播放器右上角選單即可切換各集課程。
+            </p>
+          </div>
+          <a href="https://youtube.com/playlist?list=PL0n00uZEB3fBkN8sxlRlfDtkzjJaoef_z&si=e-H4CfVLJca1IiS7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-zen-wood text-zen-wood hover:bg-zen-wood hover:text-white font-bold transition">
+            前往 YouTube 播放清單複習更多課程 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 頁尾 Footer -->
+    <footer class="bg-zen-ink text-gray-300 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 border-b border-white/10 pb-8">
+          <div class="text-center md:text-left">
+            <span class="font-serif text-2xl font-bold text-white tracking-wider">山西佈教所</span>
+            <p class="text-sm text-gray-400 mt-1">弘揚儒佛精神・實踐修身養性・共建祥和社會</p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-6 text-sm">
+            <a href="#about" class="hover:text-white">關於我們</a>
+            <a href="#calendar" class="hover:text-white">行事曆</a>
+            <a href="#enlightenment" class="hover:text-white">啟蒙班</a>
+            <a href="#activities" class="hover:text-white">山西擇法班</a>
+            <a href="#dharma" class="hover:text-white">數位法寶</a>
+          </div>
+        </div>
+        <div class="pt-6 text-center text-xs text-gray-400">
+          © 2026 山西佈教所 版權所有｜本站採用無障礙高對比與響應式設計，歡迎十方大德廣為分享。
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 提示訊息框 (Toast Notification) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-zen-ink text-white px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 max-w-sm">
+    <span class="text-zen-gold text-xl">✦</span>
+    <p id="toast-msg" class="text-sm font-medium"></p>
+  </div>
+
+  <!-- =====================================================================
+       互動邏輯腳本 (JavaScript)
+       ===================================================================== -->
+  <script>
+    // 1. 手機版漢堡選單開關
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+    function closeMobileMenu() {
+      if (mobileMenu) {
+        mobileMenu.classList.add('hidden');
+      }
+    }
+
+    // 3. 行事曆分類篩選
+    function filterEvents(category, btnEl) {
+      const cards = document.querySelectorAll('.event-card');
+      const btns = document.querySelectorAll('.event-filter-btn');
+
+      btns.forEach(b => {
+        b.classList.remove('bg-zen-wood', 'text-white');
+        b.classList.add('bg-white', 'text-zen-ink');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('bg-white', 'text-zen-ink');
+        btnEl.classList.add('bg-zen-wood', 'text-white');
+      }
+
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 4. 山西擇法班五大主題切換資料與邏輯
+    const zefaData = {
+      book: {
+        img: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80',
+        alt: '山西擇法班讀書會',
+        badgesHtml: `
+          <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-wood/15 text-zen-wood text-sm font-bold">佛法研習</span>
+          <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-sage/15 text-zen-sage text-sm font-bold">經典導讀</span>
+        `,
+        title: '山西擇法班讀書會',
+        descHtml: `
+          <p>
+            佛法浩瀚，貴在正見；學佛修行，首重「擇法」。為幫助大眾建立清晰、有系統的佛學基礎，本讀書會特別禮請<strong>劉治平居士</strong>擔任導讀老師，帶領大家深入研讀李炳南老居士所編著之經典教材——<strong>《佛學概要十四講表》</strong>。
+          </p>
+          <p class="text-zen-muted">
+            本課程將透過十四張條理分明的表解，將繁複的佛法義理化繁為簡，從學佛的動機、宇宙人生的真相，到修行的次第與方法，為您建構完整的佛學架構。無論您是初入佛門的新學，或是希望溫故知新的同修，皆歡迎隨喜加入，在善知識的引領與同參道友的切磋下，共霑法益，開啟智慧人生。
+          </p>
+        `,
+        metaHtml: ``
+      },
+      food: {
+        img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
+        alt: '山西擇法班香積',
+        badgesHtml: `
+          <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-wood/15 text-zen-wood text-sm font-bold">護持道場</span>
+          <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-sage/15 text-zen-sage text-sm font-bold">香積供養</span>
+        `,
+        title: '山西擇法班香積',
+        descHtml: `
+          <p>
+            感恩「擇法班香積組」發心菩薩護持道場。於佛七期間、雪心會館平日念佛共修，以及寒、暑期營隊期間，無私奉獻、以香積供養大眾，令與會四眾皆得法喜充滿。
+          </p>
+        `,
+        metaHtml: ``
+      },
+      care: {
+        img: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80',
+        alt: '山西擇法班關懷',
+        badgesHtml: `
+          <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-sage/15 text-zen-sage text-sm font-bold">念佛關懷</span>
+        `,
+        title: '山西擇法班關懷',
+        descHtml: `
+          <p>
+            定期關懷蓮友長輩、病重家屬，以及面臨臨命終的蓮友。我們將陪伴大眾一同念佛，並分享念佛的殊勝利益，期盼能安頓其身心，並以「往生極樂世界」作為共同學佛的究竟目標。
+          </p>
+        `,
+        metaHtml: ``
+      },
+      trip: {
+        img: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=80',
+        alt: '山西擇法班春遊',
+        badgesHtml: `
+          <span class="inline-block px-3.5 py-1 rounded-lg bg-zen-gold/20 text-zen-wood text-sm font-bold">戶外聯誼</span>
+        `,
+        title: '山西擇法班春遊：親近自然・法喜踏青',
+        descHtml: `
+          <p>
+            走出室內課堂，走入大自然懷抱！規劃老少咸宜的平緩步道健行、古蹟文化巡禮與戶外茶席靜心，讓三代同堂在歡笑中凝聚情誼，感受天地萬物的生機與道法自然。
+          </p>
+        `,
+        metaHtml: ``
+      },
+      chanting: {
+        img: 'https://i.ibb.co/8DgvNYrN/image.png',
+        alt: '臨終助念',
+        badgesHtml: ``,
+        title: '臨終助念',
+        descHtml: `
+          <p>
+            在人臨終或剛往生時，由親友或蓮友在旁持續念佛號，<strong>「幫助提起正念」</strong>，引領往生極樂淨土。
+          </p>
+        `,
+        metaHtml: `
+          <div class="bg-zen-bg rounded-xl p-5 border border-zen-sand space-y-3">
+            <h4 class="font-serif text-lg font-bold text-zen-wood flex items-center gap-2">
+              <span>🪷</span> 核心意義
+            </h4>
+            <ul class="space-y-2.5 text-base text-zen-ink">
+              <li class="flex items-start gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-zen-wood/15 text-zen-wood font-bold text-sm shrink-0 mt-0.5">對亡者</span>
+                <span>提起正念與引導往生</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-zen-sage/15 text-zen-sage font-bold text-sm shrink-0 mt-0.5">對家屬</span>
+                <span>撫慰悲傷與轉化哀慟</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-zen-gold/20 text-zen-wood font-bold text-sm shrink-0 mt-0.5">對助念者</span>
+                <span>自利利他的修行</span>
+              </li>
+            </ul>
+          </div>
+        `
+      }
+    };
+
+    function switchZefaTab(key) {
+      const data = zefaData[key];
+      const tabs = document.querySelectorAll('.zefa-tab');
+      tabs.forEach(t => {
+        t.classList.remove('bg-zen-wood', 'text-white');
+        t.classList.add('bg-white', 'text-zen-ink');
+      });
+      const activeTab = document.getElementById('tab-' + key);
+      activeTab.classList.remove('bg-white', 'text-zen-ink');
+      activeTab.classList.add('bg-zen-wood', 'text-white');
+
+      const mediaWrap = document.getElementById('zefa-media-wrap');
+      if (data.customMediaHtml) {
+        mediaWrap.innerHTML = data.customMediaHtml;
+      } else {
+        mediaWrap.innerHTML = `<img id="zefa-img" src="${data.img}" onerror="this.src='https://placehold.co/800x550/EFECE6/8C6239?text=${encodeURIComponent(data.title)}'" alt="${data.alt || data.title}" class="w-full h-64 sm:h-80 object-cover rounded-xl shadow" />`;
+      }
+      document.getElementById('zefa-badges').innerHTML = data.badgesHtml;
+      document.getElementById('zefa-title').textContent = data.title;
+      document.getElementById('zefa-desc').innerHTML = data.descHtml;
+      document.getElementById('zefa-meta').innerHTML = data.metaHtml;
+    }
+
+    // 6. 自訂訊息通知框 (Toast)
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 4000);
+    }
+
+    // 7. ImageBam 檢視網址自動解析與防破圖備援處理
+    (function resolveImageBamLinks() {
+      const ibImages = document.querySelectorAll('img[data-view-url]');
+      ibImages.forEach(async (img) => {
+        const viewUrl = img.getAttribute('data-view-url');
+        const id = viewUrl.split('/').pop();
+        try {
+          // 透過公開 CORS 代理讀取 ImageBam 頁面中的 og:image 真實圖片網址
+          const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(viewUrl)}`;
+          const resp = await fetch(proxyUrl);
+          if (resp.ok) {
+            const data = await resp.json();
+            const match = data.contents && data.contents.match(/property=["']og:image["']\s+content=["']([^"']+)["']/i);
+            if (match && match[1]) {
+              img.dataset.fallbackApplied = '';
+              img.src = match[1];
+              return;
+            }
+          }
+        } catch (err) {
+          // 網路或代理受限時自動進入精緻向量備援
+        }
+        // 嘗試常見 ImageBam CDN 路徑
+        const prefix = `${id.slice(0,2).toLowerCase()}/${id.slice(2,4).toLowerCase()}/${id.slice(4,6).toLowerCase()}`;
+        const candidates = [
+          `https://images4.imagebam.com/${prefix}/${id}.jpg`,
+          `https://images4.imagebam.com/${prefix}/${id}.png`,
+          `https://images2.imagebam.com/${prefix}/${id}.jpg`,
+          `https://images2.imagebam.com/${prefix}/${id}.png`
+        ];
+        for (const url of candidates) {
+          const ok = await new Promise((res) => {
+            const tester = new Image();
+            tester.onload = () => res(true);
+            tester.onerror = () => res(false);
+            tester.src = url;
+          });
+          if (ok) {
+            img.dataset.fallbackApplied = '';
+            img.src = url;
+            break;
+          }
+        }
+      });
+    })();
+
+    function handleImageBamFallback(imgEl, type) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = 'true';
+      const parent = imgEl.parentElement;
+      if (type === 'logo') {
+        parent.innerHTML = `
+          <svg viewBox="0 0 100 100" class="w-full h-full" aria-label="雪心文教基金會法輪鐘徽">
+            <circle cx="50" cy="50" r="34" fill="none" stroke="#DC2626" stroke-width="4.5"/>
+            <circle cx="50" cy="50" r="24" fill="none" stroke="#DC2626" stroke-width="2.5"/>
+            <g stroke="#DC2626" stroke-width="3.5" fill="#FFFFFF">
+              <line x1="50" y1="8" x2="50" y2="92"/><line x1="8" y1="50" x2="92" y2="50"/>
+              <line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/>
+              <circle cx="50" cy="8" r="4.5"/><circle cx="50" cy="92" r="4.5"/>
+              <circle cx="8" cy="50" r="4.5"/><circle cx="92" cy="50" r="4.5"/>
+              <circle cx="20" cy="20" r="4.5"/><circle cx="80" cy="80" r="4.5"/>
+              <circle cx="80" cy="20" r="4.5"/><circle cx="20" cy="80" r="4.5"/>
+            </g>
+            <path d="M37 64 L40 40 Q50 32 60 40 L63 64 Z" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/>
+            <line x1="40" y1="48" x2="60" y2="48" stroke="#DC2626" stroke-width="2"/>
+            <line x1="39" y1="56" x2="61" y2="56" stroke="#DC2626" stroke-width="2"/>
+          </svg>`;
+      } else {
+        parent.innerHTML = `
+          <svg viewBox="0 0 800 560" class="w-full h-full object-cover" aria-label="山西佈教所實體建築外觀">
+            <rect width="800" height="560" fill="#E6E8EC"/>
+            <rect x="0" y="70" width="130" height="440" fill="#CFC6BA"/>
+            <rect x="665" y="95" width="135" height="415" fill="#D5CEC4"/>
+            <rect x="150" y="75" width="515" height="445" fill="#C7C9CC" stroke="#9EA2A8" stroke-width="3"/>
+            <line x1="150" y1="58" x2="665" y2="58" stroke="#7A7E85" stroke-width="5"/>
+            <line x1="190" y1="58" x2="190" y2="75" stroke="#7A7E85" stroke-width="4"/>
+            <line x1="410" y1="58" x2="410" y2="75" stroke="#7A7E85" stroke-width="4"/>
+            <line x1="630" y1="58" x2="630" y2="75" stroke="#7A7E85" stroke-width="4"/>
+            <rect x="140" y="125" width="255" height="345" fill="#E3E4E6" stroke="#B2B5BA" stroke-width="3"/>
+            <rect x="220" y="170" width="95" height="85" fill="#4B5563" stroke="#FFFFFF" stroke-width="4"/>
+            <line x1="267.5" y1="170" x2="267.5" y2="255" stroke="#FFFFFF" stroke-width="2.5"/>
+            <line x1="220" y1="212.5" x2="315" y2="212.5" stroke="#FFFFFF" stroke-width="2.5"/>
+            <rect x="220" y="295" width="95" height="85" fill="#4B5563" stroke="#FFFFFF" stroke-width="4"/>
+            <line x1="267.5" y1="295" x2="267.5" y2="380" stroke="#FFFFFF" stroke-width="2.5"/>
+            <line x1="220" y1="337.5" x2="315" y2="337.5" stroke="#FFFFFF" stroke-width="2.5"/>
+            <g fill="#8C6239" font-family="'Noto Serif TC', serif" font-weight="700" font-size="24" text-anchor="middle">
+              <text x="180" y="195">阿</text><text x="180" y="232">彌</text><text x="180" y="269">陀</text><text x="180" y="306">佛</text>
+              <text x="352" y="195">請</text><text x="352" y="232">常</text><text x="352" y="269">念</text>
+            </g>
+            <rect x="420" y="110" width="225" height="75" fill="#525860"/>
+            <rect x="420" y="220" width="225" height="85" fill="#444950"/>
+            <rect x="420" y="280" width="225" height="25" fill="#D4D6DA"/>
+            <rect x="420" y="335" width="225" height="85" fill="#444950"/>
+            <rect x="420" y="395" width="225" height="25" fill="#D4D6DA"/>
+            <rect x="80" y="450" width="640" height="110" fill="#6E7175"/>
+            <rect x="265" y="472" width="365" height="88" fill="#9E978E"/>
+            <g stroke="#6B655E" stroke-width="2">
+              <line x1="265" y1="485" x2="630" y2="485"/><line x1="265" y1="498" x2="630" y2="498"/>
+              <line x1="265" y1="511" x2="630" y2="511"/><line x1="265" y1="524" x2="630" y2="524"/>
+              <line x1="265" y1="537" x2="630" y2="537"/><line x1="265" y1="550" x2="630" y2="550"/>
+            </g>
+            <rect x="198" y="438" width="56" height="86" fill="#FFFFFF" stroke="#B91C1C" stroke-width="3"/>
+            <g fill="#B91C1C" font-family="'Noto Serif TC', serif" font-weight="700" font-size="14" text-anchor="middle">
+              <text x="226" y="457">山</text><text x="226" y="474">西</text><text x="226" y="491">佈</text><text x="226" y="508">教</text><text x="226" y="521">所</text>
+            </g>
+            <rect x="212" y="530" width="28" height="20" fill="#1E3A8A"/>
+            <text x="226" y="544" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">88</text>
+          </svg>`;
+      }
+    }
+  </script>
+  <script src="/gallery.js" defer></script>
+</body>
+</html>
